@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senecartours — Location de Véhicules & Navettes au Sénégal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#B8924A;
+  --gold-light:#D4B06A;
+  --green:#0D2B1F;
+  --green2:#163D2C;
+  --green3:#1E5038;
+  --cream:#FAF7F2;
+  --cream2:#F2EDE4;
+  --dark:#1a1a1a;
+  --muted:#8a8478;
+  --white:#ffffff;
+  --border:rgba(184,146,74,0.2);
+  --border-dark:rgba(255,255,255,0.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--dark);font-family:'Jost',sans-serif;overflow-x:hidden;}
+
+/* DEMO BANNER */
+.demo-bar{background:var(--green);color:rgba(255,255,255,0.8);text-align:center;padding:0.5rem;font-size:0.78rem;letter-spacing:0.08em;}
+.demo-bar span{color:var(--gold-light);font-weight:600;}
+
+/* NAV */
+nav{position:fixed;top:32px;left:0;right:0;z-index:100;padding:1.2rem 6%;display:flex;align-items:center;justify-content:space-between;background:rgba(250,247,242,0.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.logo{display:flex;align-items:center;gap:12px;}
+.logo-icon{width:36px;height:36px;background:var(--green);display:flex;align-items:center;justify-content:center;}
+.logo-icon svg{width:18px;height:18px;fill:var(--gold);}
+.logo-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;color:var(--green);}
+.logo-name span{color:var(--gold);}
+.nav-links{display:flex;gap:2.2rem;list-style:none;}
+.nav-links a{color:rgba(26,26,26,0.6);text-decoration:none;font-size:0.82rem;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold);}
+.nav-actions{display:flex;gap:1rem;align-items:center;}
+.nav-tel{font-size:0.82rem;color:var(--green);font-weight:600;text-decoration:none;letter-spacing:0.04em;}
+.nav-cta{background:var(--green);color:var(--gold-light);padding:0.6rem 1.5rem;font-size:0.78rem;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:background 0.2s;}
+.nav-cta:hover{background:var(--green3);}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--green);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden;padding-top:32px;}
+.hero-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:20px 20px;}
+.hero-left{padding:8rem 5% 4rem 6%;display:flex;flex-direction:column;justify-content:center;position:relative;z-index:2;}
+.hero-tag{display:inline-flex;align-items:center;gap:10px;margin-bottom:2rem;}
+.tag-line{width:30px;height:1px;background:var(--gold);}
+.tag-text{font-size:0.72rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.16em;font-weight:600;}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,5.5vw,5rem);font-weight:600;line-height:1.05;color:var(--white);margin-bottom:1.5rem;}
+h1 em{color:var(--gold-light);font-style:normal;display:block;}
+.hero-sub{font-size:0.95rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:420px;margin-bottom:3rem;font-weight:300;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-gold{background:var(--gold);color:var(--green);padding:0.9rem 2rem;font-size:0.82rem;font-weight:600;text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:background 0.2s;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-outline{background:transparent;color:rgba(255,255,255,0.7);padding:0.9rem 2rem;font-size:0.82rem;font-weight:500;text-decoration:none;border:1px solid rgba(255,255,255,0.2);letter-spacing:0.08em;text-transform:uppercase;transition:all 0.2s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold);}
+.hero-stats{display:flex;gap:3rem;margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,0.08);}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:700;color:var(--white);line-height:1;}
+.stat-num span{color:var(--gold);}
+.stat-label{font-size:0.72rem;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;}
+
+/* HERO RIGHT — Booking widget */
+.hero-right{background:var(--cream);display:flex;align-items:center;justify-content:center;padding:4rem 4% 4rem 3%;position:relative;z-index:2;}
+.booking-card{width:100%;max-width:420px;}
+.bc-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:600;color:var(--green);margin-bottom:0.4rem;}
+.bc-sub{font-size:0.82rem;color:var(--muted);margin-bottom:2rem;}
+.bc-tabs{display:flex;gap:0;margin-bottom:1.5rem;border-bottom:2px solid var(--cream2);}
+.bc-tab{padding:0.6rem 1.2rem;font-size:0.8rem;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all 0.2s;}
+.bc-tab.active{color:var(--green);border-bottom-color:var(--gold);}
+.fg{margin-bottom:1rem;}
+.fg label{display:block;font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;font-weight:600;}
+.fg input,.fg select{width:100%;border:1px solid var(--border);background:var(--white);padding:0.75rem 1rem;font-size:0.88rem;font-family:'Jost',sans-serif;color:var(--dark);outline:none;transition:border-color 0.2s;}
+.fg input:focus,.fg select:focus{border-color:var(--gold);}
+.fg select option{background:var(--white);}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-book{width:100%;background:var(--green);color:var(--gold-light);border:none;padding:1rem;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'Jost',sans-serif;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem;transition:background 0.2s;}
+.submit-book:hover{background:var(--green3);}
+.bc-note{font-size:0.75rem;color:var(--muted);text-align:center;margin-top:0.8rem;}
+
+/* SECTION BASE */
+section{padding:6rem 6%;}
+.s-label{display:flex;align-items:center;gap:10px;margin-bottom:0.8rem;}
+.s-label-line{width:24px;height:1px;background:var(--gold);}
+.s-label-text{font-size:0.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.14em;font-weight:600;}
+.s-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:600;line-height:1.1;margin-bottom:1rem;color:var(--green);}
+.s-sub{color:var(--muted);font-size:0.92rem;line-height:1.8;max-width:520px;font-weight:300;}
+
+/* SERVICES */
+#services{background:var(--white);}
+.services-layout{display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;margin-top:3rem;}
+.svc-list{display:flex;flex-direction:column;gap:0;}
+.svc-item{padding:1.5rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all 0.2s;}
+.svc-item:first-child{border-top:1px solid var(--border);}
+.svc-item.active .svc-num{color:var(--gold);}
+.svc-item.active .svc-name{color:var(--green);}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:0.85rem;color:rgba(0,0,0,0.2);margin-bottom:4px;font-weight:600;}
+.svc-name{font-size:0.95rem;font-weight:600;color:rgba(0,0,0,0.5);letter-spacing:0.02em;transition:color 0.2s;}
+.svc-detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+.svc-card{background:var(--cream);padding:2rem;position:relative;overflow:hidden;transition:transform 0.3s;}
+.svc-card:hover{transform:translateY(-4px);}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);}
+.svc-card-icon{font-size:2rem;margin-bottom:1.2rem;display:block;}
+.svc-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--green);margin-bottom:0.6rem;}
+.svc-card p{font-size:0.82rem;color:var(--muted);line-height:1.7;font-weight:300;}
+.svc-tag{display:inline-block;background:var(--green);color:var(--gold-light);font-size:0.68rem;padding:0.2rem 0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-top:1rem;}
+
+/* FLEET */
+#flotte{background:var(--green);}
+#flotte .s-title{color:var(--white);}
+#flotte .s-sub{color:rgba(255,255,255,0.45);}
+.fleet-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:rgba(255,255,255,0.06);margin-top:3rem;}
+.fleet-card{background:var(--green);padding:2.5rem 2rem;transition:background 0.3s;position:relative;}
+.fleet-card:hover{background:var(--green2);}
+.fleet-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity 0.3s;}
+.fleet-card:hover::before{opacity:1;}
+.fleet-icon{font-size:2.2rem;margin-bottom:1.5rem;display:block;}
+.fleet-name{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;color:var(--white);margin-bottom:0.3rem;}
+.fleet-cap{font-size:0.78rem;color:var(--gold);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:0.8rem;}
+.fleet-models{font-size:0.8rem;color:rgba(255,255,255,0.35);line-height:1.6;font-weight:300;}
+
+/* NAVETTE AÉROPORT */
+#navette{background:var(--cream2);}
+.navette-wrap{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;margin-top:3rem;}
+.navette-routes{display:flex;flex-direction:column;gap:1rem;}
+.nr{background:var(--white);border:1px solid var(--border);padding:1.2rem 1.5rem;display:flex;align-items:center;gap:1.5rem;transition:border-color 0.2s;}
+.nr:hover{border-color:var(--gold);}
+.nr-from,.nr-to{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:600;color:var(--green);}
+.nr-arrow{flex:1;text-align:center;color:var(--gold);font-size:0.9rem;}
+.nr-info{text-align:right;}
+.nr-time{font-size:0.82rem;font-weight:600;color:var(--dark);}
+.nr-freq{font-size:0.72rem;color:var(--muted);}
+.navette-info{display:flex;flex-direction:column;gap:1.2rem;}
+.ni-item{display:flex;gap:1rem;align-items:flex-start;}
+.ni-icon{width:40px;height:40px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+.ni-title{font-size:0.9rem;font-weight:600;color:var(--green);margin-bottom:2px;}
+.ni-desc{font-size:0.82rem;color:var(--muted);font-weight:300;line-height:1.6;}
+
+/* CLIENTS */
+#clients{background:var(--white);}
+.clients-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:3rem;}
+.client-tags{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:2rem;}
+.ctag{background:var(--cream);border:1px solid var(--border);padding:0.5rem 1rem;font-size:0.78rem;color:var(--green);font-weight:600;letter-spacing:0.04em;}
+.testimonial-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;}
+.testi{background:var(--cream);padding:2rem;border-top:2px solid var(--gold);}
+.testi-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;line-height:1.7;color:var(--dark);margin-bottom:1.5rem;font-weight:400;font-style:italic;}
+.testi-author{font-size:0.78rem;font-weight:600;color:var(--green);text-transform:uppercase;letter-spacing:0.06em;}
+.testi-role{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.stars{color:var(--gold);font-size:0.85rem;margin-bottom:1rem;}
+
+/* ABOUT */
+#about{background:var(--green);color:var(--white);}
+#about .s-title{color:var(--white);}
+#about .s-sub{color:rgba(255,255,255,0.45);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;margin-top:3rem;}
+.about-big{font-family:'Cormorant Garamond',serif;font-size:8rem;font-weight:700;line-height:1;color:rgba(184,146,74,0.1);margin-bottom:-1.5rem;user-select:none;}
+.about-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:2.5rem;}
+.about-card p{font-size:0.9rem;color:rgba(255,255,255,0.5);line-height:1.85;font-weight:300;margin-bottom:1.5rem;}
+.timeline{display:flex;flex-direction:column;gap:0;}
+.tl-item{display:flex;gap:1.5rem;padding:1rem 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.tl-item:last-child{border-bottom:none;}
+.tl-year{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:var(--gold);min-width:45px;}
+.tl-text{font-size:0.82rem;color:rgba(255,255,255,0.45);line-height:1.6;font-weight:300;}
+.about-metrics{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(255,255,255,0.06);margin-top:2rem;}
+.am{background:rgba(255,255,255,0.02);padding:1.5rem;text-align:center;}
+.am-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--gold-light);}
+.am-label{font-size:0.7rem;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;}
+
+/* CONTACT */
+#contact{background:var(--cream);}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;margin-top:3rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem;}
+.ci{display:flex;gap:1.2rem;align-items:flex-start;}
+.ci-icon{width:40px;height:40px;background:var(--green);display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0;}
+.ci-label{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;font-weight:600;}
+.ci-val{font-size:0.9rem;font-weight:500;color:var(--dark);}
+.contact-form{background:var(--white);padding:3rem;border-top:3px solid var(--gold);}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--green);margin-bottom:1.5rem;}
+.cfg{margin-bottom:1rem;}
+.cfg label{display:block;font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.4rem;font-weight:600;}
+.cfg input,.cfg select,.cfg textarea{width:100%;border:1px solid var(--border);background:var(--cream);padding:0.75rem 1rem;font-size:0.88rem;font-family:'Jost',sans-serif;color:var(--dark);outline:none;transition:border-color 0.2s;}
+.cfg input:focus,.cfg select:focus,.cfg textarea:focus{border-color:var(--gold);}
+.cfg select option{background:var(--white);}
+.cfg textarea{resize:vertical;min-height:90px;}
+.cfg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{background:var(--green);color:var(--gold-light);border:none;padding:1rem;width:100%;font-size:0.82rem;font-weight:600;cursor:pointer;font-family:'Jost',sans-serif;letter-spacing:0.1em;text-transform:uppercase;margin-top:0.5rem;transition:background 0.2s;}
+.submit-btn:hover{background:var(--green3);}
+
+/* FOOTER */
+footer{background:var(--green);padding:3rem 6%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;border-top:1px solid rgba(255,255,255,0.06);}
+.footer-logo{display:flex;align-items:center;gap:10px;}
+.footer-logo .logo-name{color:var(--white);}
+.footer-links{display:flex;gap:2rem;flex-wrap:wrap;}
+.footer-links a{font-size:0.78rem;color:rgba(255,255,255,0.35);text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.2);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.hero-left>*{animation:fadeUp 0.7s ease both;}
+.hero-left>*:nth-child(1){animation-delay:0.1s;}
+.hero-left>*:nth-child(2){animation-delay:0.2s;}
+.hero-left>*:nth-child(3){animation-delay:0.3s;}
+.hero-left>*:nth-child(4){animation-delay:0.4s;}
+.hero-left>*:nth-child(5){animation-delay:0.5s;}
+.booking-card{animation:fadeUp 0.7s ease 0.4s both;}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;}
+  .hero-right{padding:2rem 6%;}
+  .services-layout,.navette-wrap,.about-grid,.contact-wrap,.clients-header{grid-template-columns:1fr;}
+  .svc-detail{grid-template-columns:1fr;}
+  .testimonial-grid{grid-template-columns:1fr;}
+  .fleet-grid{grid-template-columns:1fr 1fr;}
+  .cfg-row,.fg-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">PROTOTYPE DÉMO — Conçu sur mesure pour <span>SENECARTOURS</span> · Développeur Web Freelance</div>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="logo-name">Seneca<span>tours</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#flotte">Flotte</a></li>
+    <li><a href="#navette">Navettes</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <a href="tel:338505050" class="nav-tel">+221 33 850 50 50</a>
+    <a href="#contact" class="nav-cta">Réserver</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-tag">
+      <div class="tag-line"></div>
+      <div class="tag-text">Dakar · Thiès · Mbour · Saly · Aéroport AIBD</div>
+    </div>
+    <h1>L'excellence<br>du transport<br><em>au Sénégal.</em></h1>
+    <p class="hero-sub">Depuis 1987, Senecartours accompagne gouvernements, corps diplomatiques, ONG et entreprises dans leurs déplacements avec une flotte de plus de 200 véhicules et une qualité de service inégalée.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-gold">Demander un devis</a>
+      <a href="#navette" class="btn-outline">Navettes aéroport</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">37<span>+</span></div>
+        <div class="stat-label">Années d'expérience</div>
+      </div>
+      <div>
+        <div class="stat-num">200<span>+</span></div>
+        <div class="stat-label">Véhicules</div>
+      </div>
+      <div>
+        <div class="stat-num">3<span>Mds</span></div>
+        <div class="stat-label">FCFA de CA</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="booking-card">
+      <div class="bc-title">Réservation en ligne</div>
+      <div class="bc-sub">Réponse garantie sous 2 heures</div>
+      <div class="bc-tabs">
+        <div class="bc-tab active">Location</div>
+        <div class="bc-tab">Navette aéroport</div>
+        <div class="bc-tab">Transfert</div>
+      </div>
+      <div class="fg">
+        <label>Type de véhicule</label>
+        <select>
+          <option>Berline (Peugeot 508, Kia Sportage...)</option>
+          <option>4×4 Premium</option>
+          <option>Minibus (15 places)</option>
+          <option>Bus (30 places)</option>
+          <option>Grand bus (65 places)</option>
+        </select>
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label>Date de départ</label>
+          <input type="date">
+        </div>
+        <div class="fg">
+          <label>Date de retour</label>
+          <input type="date">
+        </div>
+      </div>
+      <div class="fg">
+        <label>Lieu de prise en charge</label>
+        <input type="text" placeholder="Adresse, aéroport, hôtel...">
+      </div>
+      <div class="fg">
+        <label>Votre email</label>
+        <input type="email" placeholder="contact@entreprise.com">
+      </div>
+      <button class="submit-book">Obtenir un devis gratuit →</button>
+      <p class="bc-note">Aucun engagement · Réponse sous 2h · Chauffeur inclus</p>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="s-label"><div class="s-label-line"></div><div class="s-label-text">Nos prestations</div></div>
+  <h2 class="s-title">Une offre complète<br>pour chaque besoin</h2>
+  <div class="services-layout">
+    <div class="svc-list">
+      <div class="svc-item active"><div class="svc-num">01</div><div class="svc-name">Location avec chauffeur</div></div>
+      <div class="svc-item"><div class="svc-num">02</div><div class="svc-name">Navettes aéroport</div></div>
+      <div class="svc-item"><div class="svc-num">03</div><div class="svc-name">Transport d'entreprise</div></div>
+      <div class="svc-item"><div class="svc-num">04</div><div class="svc-name">Transport scolaire</div></div>
+      <div class="svc-item"><div class="svc-num">05</div><div class="svc-name">Événements & protocole</div></div>
+      <div class="svc-item"><div class="svc-num">06</div><div class="svc-name">Transport de conteneurs</div></div>
+    </div>
+    <div class="svc-detail">
+      <div class="svc-card">
+        <span class="svc-card-icon">🚗</span>
+        <h3>Berlines & SUV Premium</h3>
+        <p>Peugeot 508, Kia Sportage, breaks et 4x4 avec chauffeur professionnel pour vos déplacements d'affaires et personnels.</p>
+        <div class="svc-tag">À partir de 1 journée</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-card-icon">✈️</span>
+        <h3>AEROCAB & AEROBUS</h3>
+        <p>Navettes régulières depuis l'AIBD vers Dakar, Thiès, Mbour et Saly. Prise en charge directe à l'arrivée.</p>
+        <div class="svc-tag">Horaires fixes</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-card-icon">🏢</span>
+        <h3>Flotte dédiée entreprise</h3>
+        <p>Solutions sur mesure pour les institutions, ONG et grandes entreprises. Contrats annuels avec reporting mensuel.</p>
+        <div class="svc-tag">Sur devis</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOTTE -->
+<section id="flotte">
+  <div class="s-label"><div class="s-label-line"></div><div class="s-label-text">Notre flotte</div></div>
+  <h2 class="s-title">Plus de 200 véhicules<br>pour chaque occasion</h2>
+  <p class="s-sub">Une flotte diverse, régulièrement renouvelée et entretenue selon les standards les plus stricts pour votre confort et votre sécurité.</p>
+  <div class="fleet-grid">
+    <div class="fleet-card">
+      <span class="fleet-icon">🚗</span>
+      <div class="fleet-name">Berlines</div>
+      <div class="fleet-cap">4 places</div>
+      <div class="fleet-models">Peugeot 508 · Kia Sportage · Toyota Corolla</div>
+    </div>
+    <div class="fleet-card">
+      <span class="fleet-icon">🚙</span>
+      <div class="fleet-name">4×4 & SUV</div>
+      <div class="fleet-cap">5 à 7 places</div>
+      <div class="fleet-models">Land Cruiser · Prado · Pajero · Nissan Patrol</div>
+    </div>
+    <div class="fleet-card">
+      <span class="fleet-icon">🚐</span>
+      <div class="fleet-name">Minibus</div>
+      <div class="fleet-cap">15 places</div>
+      <div class="fleet-models">Toyota Hiace · Mercedes Sprinter</div>
+    </div>
+    <div class="fleet-card">
+      <span class="fleet-icon">🚌</span>
+      <div class="fleet-name">Autocar standard</div>
+      <div class="fleet-cap">30 places</div>
+      <div class="fleet-models">Iveco Daily · Isuzu · Hyundai County</div>
+    </div>
+    <div class="fleet-card">
+      <span class="fleet-icon">🚍</span>
+      <div class="fleet-name">Grand autocar</div>
+      <div class="fleet-cap">65 places</div>
+      <div class="fleet-models">King Long · Yutong · Scania</div>
+    </div>
+    <div class="fleet-card">
+      <span class="fleet-icon">🚛</span>
+      <div class="fleet-name">Gros porteurs</div>
+      <div class="fleet-cap">Transport de conteneurs</div>
+      <div class="fleet-models">Semi-remorques · Plateaux · Remorques frigorifiques</div>
+    </div>
+  </div>
+</section>
+
+<!-- NAVETTE -->
+<section id="navette">
+  <div class="s-label"><div class="s-label-line"></div><div class="s-label-text">AEROCAB · AEROBUS</div></div>
+  <h2 class="s-title">Navettes aéroport<br>AIBD — Ville</h2>
+  <div class="navette-wrap">
+    <div class="navette-routes">
+      <div class="nr">
+        <div class="nr-from">AIBD</div>
+        <div class="nr-arrow">——›</div>
+        <div class="nr-to">Dakar Centre</div>
+        <div class="nr-info"><div class="nr-time">55 min</div><div class="nr-freq">Toutes les 30 min</div></div>
+      </div>
+      <div class="nr">
+        <div class="nr-from">AIBD</div>
+        <div class="nr-arrow">——›</div>
+        <div class="nr-to">Thiès</div>
+        <div class="nr-info"><div class="nr-time">40 min</div><div class="nr-freq">Toutes les heures</div></div>
+      </div>
+      <div class="nr">
+        <div class="nr-from">AIBD</div>
+        <div class="nr-arrow">——›</div>
+        <div class="nr-to">Mbour · Saly</div>
+        <div class="nr-info"><div class="nr-time">1h20</div><div class="nr-freq">3 départs/jour</div></div>
+      </div>
+      <a href="#contact" class="btn-gold" style="text-align:center;display:block;margin-top:0.5rem;">Réserver ma navette</a>
+    </div>
+    <div class="navette-info">
+      <div class="ni-item">
+        <div class="ni-icon">🛬</div>
+        <div><div class="ni-title">Accueil à l'arrivée</div><div class="ni-desc">Votre chauffeur vous attend avec un panneau nominatif dès la sortie des bagages.</div></div>
+      </div>
+      <div class="ni-item">
+        <div class="ni-icon">📱</div>
+        <div><div class="ni-title">Réservation en ligne</div><div class="ni-desc">Réservez votre navette depuis l'application ou le site, jusqu'à 30 minutes avant le départ.</div></div>
+      </div>
+      <div class="ni-item">
+        <div class="ni-icon">💳</div>
+        <div><div class="ni-title">Paiement simple</div><div class="ni-desc">Espèces, Orange Money, Wave ou carte bancaire — tous les moyens de paiement acceptés.</div></div>
+      </div>
+      <div class="ni-item">
+        <div class="ni-icon">🛡️</div>
+        <div><div class="ni-title">Sécurité garantie</div><div class="ni-desc">Chauffeurs professionnels formés, véhicules assurés tous risques et régulièrement contrôlés.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section id="clients">
+  <div class="clients-header">
+    <div>
+      <div class="s-label"><div class="s-label-line"></div><div class="s-label-text">Ils nous font confiance</div></div>
+      <h2 class="s-title">Un partenaire<br>de référence</h2>
+      <p class="s-sub">Depuis 37 ans, Senecartours accompagne les plus grandes institutions du Sénégal et de la communauté internationale.</p>
+    </div>
+    <div>
+      <p style="font-size:0.85rem;color:var(--muted);line-height:1.8;font-weight:300;">Notre clientèle diversifiée est le reflet de la confiance accordée à notre expertise et à notre fiabilité sur le long terme.</p>
+      <div class="client-tags">
+        <div class="ctag">Entités gouvernementales</div>
+        <div class="ctag">Corps diplomatique</div>
+        <div class="ctag">ONG internationales</div>
+        <div class="ctag">Entreprises privées</div>
+        <div class="ctag">Hôtels de luxe</div>
+        <div class="ctag">Établissements scolaires</div>
+      </div>
+    </div>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">« Un service ponctuel et professionnel pour nos déplacements diplomatiques. Nos équipes utilisent Senecartours depuis plus de 10 ans. »</div>
+      <div class="testi-author">Responsable logistique</div>
+      <div class="testi-role">Ambassade — Dakar</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★★</div>
+      <div class="testi-text">« Excellente organisation pour nos missions terrain. Véhicules en parfait état, chauffeurs sérieux et réactivité remarquable. »</div>
+      <div class="testi-author">Chef de mission</div>
+      <div class="testi-role">ONG internationale — Sénégal</div>
+    </div>
+    <div class="testi">
+      <div class="stars">★★★★☆</div>
+      <div class="testi-text">« Nos navettes aéroport AIBD sont gérées par Senecartours depuis l'ouverture. Fiables, bien organisées, service client disponible. »</div>
+      <div class="testi-author">Directeur général</div>
+      <div class="testi-role">Groupe hôtelier — Saly</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div>
+      <div class="about-big">1987</div>
+      <div class="about-card">
+        <div class="s-label" style="margin-bottom:0.8rem;"><div class="s-label-line"></div><div class="s-label-text" style="color:var(--gold);">Notre histoire</div></div>
+        <h2 class="s-title" style="font-size:2rem;">37 ans au service<br>de la mobilité<br>sénégalaise</h2>
+        <p style="margin-top:1rem;">Fondée en 1987, Senecartours a grandi avec le Sénégal. Avec un capital passé de 1 million à 500 millions de FCFA et un chiffre d'affaires de 3 milliards FCFA, nous sommes aujourd'hui un acteur incontournable du transport au Sénégal.</p>
+        <div class="about-metrics">
+          <div class="am"><div class="am-num">500M</div><div class="am-label">FCFA de capital</div></div>
+          <div class="am"><div class="am-num">3Mds</div><div class="am-label">FCFA de CA</div></div>
+          <div class="am"><div class="am-num">200+</div><div class="am-label">Véhicules</div></div>
+          <div class="am"><div class="am-num">50+</div><div class="am-label">Bus en flotte</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="s-label"><div class="s-label-line"></div><div class="s-label-text" style="color:var(--gold);">Jalons</div></div>
+      <h2 class="s-title" style="font-size:2rem;">Une croissance<br>continue</h2>
+      <p class="s-sub" style="margin-top:0.8rem;">De la petite SARL locale à l'opérateur de référence national, une trajectoire construite sur la confiance et la qualité.</p>
+      <div class="timeline" style="margin-top:2rem;">
+        <div class="tl-item"><div class="tl-year">1987</div><div class="tl-text">Création de Senecartours SARL à Dakar. Capital initial : 1 000 000 FCFA</div></div>
+        <div class="tl-item"><div class="tl-year">2000</div><div class="tl-text">Extension de la flotte et partenariats avec les premières institutions internationales</div></div>
+        <div class="tl-item"><div class="tl-year">2010</div><div class="tl-text">Lancement des navettes aéroport AEROCAB & AEROBUS avec l'ouverture de l'AIBD</div></div>
+        <div class="tl-item"><div class="tl-year">2020</div><div class="tl-text">Capital porté à 500 millions FCFA · Flotte dépassant 200 véhicules</div></div>
+        <div class="tl-item"><div class="tl-year">Aujourd'hui</div><div class="tl-text">Chiffre d'affaires de 3 milliards FCFA · Partenaire de référence au Sénégal</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="s-label"><div class="s-label-line"></div><div class="s-label-text">Contact & Réservation</div></div>
+  <h2 class="s-title">Parlons de votre<br>besoin en transport</h2>
+  <p class="s-sub">Notre équipe vous répond sous 2 heures. Devis gratuit et sans engagement.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="ci">
+        <div class="ci-icon">📍</div>
+        <div><div class="ci-label">Siège social</div><div class="ci-val">17 Route de Ngor Almadies, Dakar</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">✈️</div>
+        <div><div class="ci-label">Agence Aéroport</div><div class="ci-val">Aéroport International Blaise Diagne (AIBD)</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">📞</div>
+        <div><div class="ci-label">Téléphone</div><div class="ci-val">+221 33 850 50 50</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">🌐</div>
+        <div><div class="ci-label">Site web</div><div class="ci-val">www.senecartours.sn</div></div>
+      </div>
+      <div class="ci">
+        <div class="ci-icon">🕐</div>
+        <div><div class="ci-label">Disponibilité</div><div class="ci-val">7j/7 · 24h/24</div></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-title">Demander un devis</div>
+      <div class="cfg-row">
+        <div class="cfg"><label>Société / Nom</label><input type="text" placeholder="Votre organisation"></div>
+        <div class="cfg"><label>Interlocuteur</label><input type="text" placeholder="Prénom et nom"></div>
+      </div>
+      <div class="cfg-row">
+        <div class="cfg"><label>Email</label><input type="email" placeholder="email@exemple.com"></div>
+        <div class="cfg"><label>Téléphone</label><input type="tel" placeholder="+221 XX XXX XX XX"></div>
+      </div>
+      <div class="cfg">
+        <label>Type de prestation</label>
+        <select>
+          <option>Location de véhicule avec chauffeur</option>
+          <option>Navette aéroport (AEROCAB / AEROBUS)</option>
+          <option>Transport de personnel d'entreprise</option>
+          <option>Transport scolaire</option>
+          <option>Événement · Protocole · Cérémonie</option>
+          <option>Transport de conteneurs / gros porteurs</option>
+        </select>
+      </div>
+      <div class="cfg-row">
+        <div class="cfg"><label>Date souhaitée</label><input type="date"></div>
+        <div class="cfg"><label>Nombre de personnes</label><input type="number" placeholder="Ex : 45"></div>
+      </div>
+      <div class="cfg"><label>Détails de la demande</label><textarea placeholder="Itinéraire, horaires, exigences particulières..."></textarea></div>
+      <button class="submit-btn">Envoyer ma demande →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#B8924A" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+    <div class="logo-name">Seneca<span style="color:var(--gold);">tours</span></div>
+  </div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#flotte">Flotte</a>
+    <a href="#navette">Navettes</a>
+    <a href="#clients">Clients</a>
+    <a href="#about">À propos</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Senecartours SARL · Dakar, Sénégal</div>
+</footer>
+
+<script>
+document.querySelectorAll('.bc-tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.bc-tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.svc-item').forEach(t=>{
+  t.addEventListener('click',function(){
+    document.querySelectorAll('.svc-item').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
